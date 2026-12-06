@@ -62,6 +62,23 @@ And it implements the following functions:
 - `bool noDiagonalObstruction(wstring sourceFileRank, wstring destFileRank, map<wstring, Piece*>* board)`: return true if there are no pieces on intermediate files and ranks, which is on the same diagonal, on the board; otherwise, false.
 - `bool destExistFriendlyPiece(wstring destFileRank, map<wstring, Piece*>* board)`: return true if there are no pieces on intermediate files and ranks, which is on the same diagonal, on the board; otherwise, false.
 
+# Build and test
+
+Open `ChessDemo.sln` in Visual Studio with the C++ desktop workload (MFC, the Windows SDK and the `v145` toolset). It has three C++ projects, in the `Debug` and `Release` configurations for `x64` and `x86`:
+
+- `ChessDemo`: the demo application (`ChessDemo.exe`), a single game in which you play the White pieces against the computer player. When the game ends, by checkmate or by stalemate, confetti falls over the screen.
+- `UnitTests`: the unit tests of the chess engine (`UnitTests.dll`), written with the Microsoft Native C++ Unit Test Framework. Building it runs the tests: a post-build step starts `vstest.console.exe` on the new `UnitTests.dll`, and a failing test fails the build.
+- `Benchmark`: a console program (`Benchmark.exe`) that measures the computer player and checks that a change of the chess engine keeps the same rules, moves and board states. It is a benchmark and not a pass/fail test suite.
+
+All three programs are built into the output folders of the solution, `x64\Debug` and `x64\Release` (`Debug` and `Release` for `x86`), and the intermediate files of every project go to a folder named after it below the folder of the project, such as `Benchmark\Benchmark\x64\Release`. Build `Benchmark` and `UnitTests` through `ChessDemo.sln` or Visual Studio: built on its own, a project file has no solution, so MSBuild takes its folder as the folder of the solution and the program lands in `Benchmark\x64\Release` or `UnitTests\x64\Release`. The `Setup` project of the solution, a Visual Studio Installer project that the solution build skips, packages the three programs from `x64\Release`.
+
+Open a Developer PowerShell for Visual Studio in the folder of the solution and run:
+
+- `msbuild ChessDemo.sln /p:Configuration=Debug /p:Platform=x64`: builds the three projects and runs the unit tests.
+- `vstest.console.exe x64\Debug\UnitTests.dll /Platform:x64`: runs the unit tests again, without building them. Test Explorer of Visual Studio runs them too.
+
+`Benchmark.exe` reads the sample games of `corpus.txt`, so run it from the `Benchmark` folder, for example `..\x64\Release\Benchmark.exe thread corpus.txt 3 10`: it lets the computer player move 10 times in the positions of the first 3 games, and prints for every position the hash of the board after the move and the fastest and the median time of the move, in milliseconds. Run it without arguments to list its modes (`gen`, `rules`, `search`, `thread` and `game`), and use the `Release` configuration for timings.
+
 # Rules of chess
 
 The **rules of chess** (also known as the **laws of chess**) govern the play of the game of [chess](https://en.wikipedia.org/wiki/Chess "Chess"). Chess is a two-player abstract strategy board game. Each player controls sixteen pieces of six types on a chessboard. Each type of piece moves in a distinct way. The object of the game is to checkmate the opponent's king; checkmate occurs when a king is threatened with capture and has no escape. A game can end in various ways besides checkmate: a player can resign, and there are several ways a game can end in a draw.

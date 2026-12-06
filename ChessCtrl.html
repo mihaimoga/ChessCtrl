@@ -31,7 +31,10 @@
 							<a class="nav-link" href="https://github.com/mihaimoga/ChessCtrl/wiki" target="_blank">Wiki</a>
 						</li>
 						<li class="nav-item">
-							<a class="nav-link" href="#roadmap">Roadmap</a>
+							<a class="nav-link" href="#build">Build and test</a>
+													</li>
+													<li class="nav-item">
+														<a class="nav-link" href="#roadmap">Roadmap</a>
 						</li>
 					</ul>
 				</div>
@@ -110,6 +113,25 @@
 						<li><code>bool noDiagonalObstruction(wstring sourceFileRank, wstring destFileRank, map&lt;wstring, Piece*&gt;* board)</code>: return true if there are no pieces on intermediate files and ranks, which is on the same diagonal, on the board; otherwise, false.</li>
 						<li><code>bool destExistFriendlyPiece(wstring destFileRank, map&lt;wstring, Piece*&gt;* board)</code>: return true if there are no pieces on intermediate files and ranks, which is on the same diagonal, on the board; otherwise, false.</li>
 					</ul>
+
+					<h2 id="build">Build and test</h2>
+
+					<p>Open <code>ChessDemo.sln</code> in Visual Studio with the C++ desktop workload (MFC, the Windows SDK and the <code>v145</code> toolset). It has three C++ projects, in the <code>Debug</code> and <code>Release</code> configurations for <code>x64</code> and <code>x86</code>:</p>
+					<ul>
+						<li><code>ChessDemo</code>: the demo application (<code>ChessDemo.exe</code>), a single game in which you play the White pieces against the computer player. When the game ends, by checkmate or by stalemate, confetti falls over the screen.</li>
+						<li><code>UnitTests</code>: the unit tests of the chess engine (<code>UnitTests.dll</code>), written with the Microsoft Native C++ Unit Test Framework. Building it runs the tests: a post-build step starts <code>vstest.console.exe</code> on the new <code>UnitTests.dll</code>, and a failing test fails the build.</li>
+						<li><code>Benchmark</code>: a console program (<code>Benchmark.exe</code>) that measures the computer player and checks that a change of the chess engine keeps the same rules, moves and board states. It is a benchmark and not a pass/fail test suite.</li>
+					</ul>
+
+					<p>All three programs are built into the output folders of the solution, <code>x64\Debug</code> and <code>x64\Release</code> (<code>Debug</code> and <code>Release</code> for <code>x86</code>), and the intermediate files of every project go to a folder named after it below the folder of the project, such as <code>Benchmark\Benchmark\x64\Release</code>. Build <code>Benchmark</code> and <code>UnitTests</code> through <code>ChessDemo.sln</code> or Visual Studio: built on its own, a project file has no solution, so MSBuild takes its folder as the folder of the solution and the program lands in <code>Benchmark\x64\Release</code> or <code>UnitTests\x64\Release</code>. The <code>Setup</code> project of the solution, a Visual Studio Installer project that the solution build skips, packages the three programs from <code>x64\Release</code>.</p>
+
+					<p>Open a Developer PowerShell for Visual Studio in the folder of the solution and run:</p>
+					<ul>
+						<li><code>msbuild ChessDemo.sln /p:Configuration=Debug /p:Platform=x64</code>: builds the three projects and runs the unit tests.</li>
+						<li><code>vstest.console.exe x64\Debug\UnitTests.dll /Platform:x64</code>: runs the unit tests again, without building them. Test Explorer of Visual Studio runs them too.</li>
+					</ul>
+
+					<p><code>Benchmark.exe</code> reads the sample games of <code>corpus.txt</code>, so run it from the <code>Benchmark</code> folder, for example <code>..\x64\Release\Benchmark.exe thread corpus.txt 3 10</code>: it lets the computer player move 10 times in the positions of the first 3 games, and prints for every position the hash of the board after the move and the fastest and the median time of the move, in milliseconds. Run it without arguments to list its modes (<code>gen</code>, <code>rules</code>, <code>search</code>, <code>thread</code> and <code>game</code>), and use the <code>Release</code> configuration for timings.</p>
 
 					<h2>Rules of chess</h2>
 

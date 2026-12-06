@@ -265,6 +265,9 @@
     <Image Include="ChessCtrl.png" />
     <Image Include="res\ChessDemo.ico" />
   </ItemGroup>
+  <ItemGroup>
+    <Text Include="zz-indent-test.txt" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
     <Import Project="packages\Microsoft.Windows.ImplementationLibrary.1.0.260126.7\build\native\Microsoft.Windows.ImplementationLibrary.targets" Condition="Exists('packages\Microsoft.Windows.ImplementationLibrary.1.0.260126.7\build\native\Microsoft.Windows.ImplementationLibrary.targets')" />
