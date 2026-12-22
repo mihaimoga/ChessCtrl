@@ -1,4 +1,4 @@
-/* Copyright (C) 2024-2026 Stefan-Mihai MOGA
+/* Copyright (C) 2024-2027 Stefan-Mihai MOGA
 This file is part of ChessCtrl application developed by Stefan-Mihai MOGA.
 Fully featured Chess Control written in C++ with the help of the MFC library.
 
@@ -35,4 +35,4 @@ ChessCtrl. If not, see <http://www.opensource.org/licenses/gpl-3.0.html>*/
 
 #endif //PCH_H
 
-#define USER_MANUAL_URL _T("https://www.moga.doctor/chessctrl/")
+#define USER_MANUAL_URL _T("https://www.moga.doctor/freeware/ChessCtrl.html")
